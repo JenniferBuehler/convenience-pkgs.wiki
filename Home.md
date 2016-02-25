@@ -5,7 +5,7 @@ Welcome to the tools-pkgs wiki!
 
 #### Installation
 
-### Step 1. Install required system packages
+**Step 1. Install required system packages**
 
 Following system libraries are required if you would like to use the specified packages.
 
@@ -22,7 +22,7 @@ sudo apt-get install \
     libqt4-dev \
 ```
 
-**Install tools-pkgs**
+**Step 2. Install tools-pkgs**
 
 Add the following git repository to your catkin workspace:
 
@@ -38,8 +38,6 @@ in your catkin source directory:
 cd <your-catkin-ws>/src
 ln -s <path to tools-pkgs>
 ```
-
-**Compile**
 
 To compile, you can now use catkin\_make as usual:
 
