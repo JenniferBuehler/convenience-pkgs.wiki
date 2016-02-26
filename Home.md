@@ -1,8 +1,5 @@
 Welcome to the tools-pkgs wiki!
 
-*Documentation UNDER DEVELOPMENT*
-
-
 #### Installation
 
 **Step 1. Install required system packages**
