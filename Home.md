@@ -45,8 +45,3 @@ To compile, you can now use catkin\_make as usual:
 cd ..
 catkin_make
 ```
-
-
-#### Notes
-
-- The *ivcon* package is heavily based on 3rd party software, including a few bug fixes or other changes, ported to the catkin/cmake build environment.
