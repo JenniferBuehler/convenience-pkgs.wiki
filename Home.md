@@ -23,9 +23,3 @@ To compile, you can now use catkin\_make as usual:
 cd ..
 catkin_make
 ```
-
-### inventor_viewer usage
-
-To view an inventor file:
-
-``rosrun inventor_viewer inventor_view <path-to-iv-file>``
