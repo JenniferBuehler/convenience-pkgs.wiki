@@ -9,16 +9,16 @@ In particular:
 
 ### Compiling
 
-Configure the architecture (boost or c++11) you want to use in your cmake file.
+Configure the architecture (boost or c++11) you want to use in your cmake file:
 
-When including the headers, to use **Boost**, define
-``-DUSE_BOOST`` as compile flag for your target and if you want
-to use the logger, additionally link the library
-``architecture_binding_log_boost``.
+* When including the headers, to use **Boost**, define
+    ``-DUSE_BOOST`` as compile flag for your target and if you want
+    to use the logger, additionally link the library
+    ``architecture_binding_log_boost``.
 
-To use **c++11** instead, use compile flag ``-std=c++11``
-and link the library ``architecture_binding_log_c++11``
-for the logger.
+* To use **c++11** instead, use compile flag ``-std=c++11``
+    and link the library ``architecture_binding_log_c++11``
+    for the logger.
 
 Default options can be enabled by including the cmake file ``config/CMakeArchConfig.cmake.in``,
 which is installed in the share/ destination.
