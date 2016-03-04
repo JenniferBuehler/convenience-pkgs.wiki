@@ -29,11 +29,13 @@ which is installed in the share/ destination.
 To use thread and share pointer types, define the templated types as in this example:
 
 ```cpp
-    // define the type
+    // define the types
     typedef architecture_binding::unique_lock<architecture_binding::mutex>::type unique_lock;
+    typedef architecture_binding::shared_ptr<YourClassOrType>::type YourClassOrTypePtr;
 
-    // declare a variable
+    // declare variables
     unique_recursive_lock my_recursive_lock;
+    YourClassOrTypePtr my_pointer;
 ```
 
 For a list of all types, please refer to [SharedPtr.h][SharedPtr.h] and [Thread.h][Thread.h]. Not all types from
