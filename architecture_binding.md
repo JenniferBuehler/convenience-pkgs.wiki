@@ -55,7 +55,7 @@ int main(int argc, char** argv)
     PRINTMSG("Print your message");
     
     // This will prepend 'WARNING: ' to your message.
-    PRINTMSG("Print your message");
+    PRINTMSG("Print your warning");
 
     // This will prepend 'ERROR: ' to your message.
     PRINTERROR("Print your error");
