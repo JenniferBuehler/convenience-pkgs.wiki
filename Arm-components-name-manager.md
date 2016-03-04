@@ -1,13 +1,14 @@
 The class [ArmComponentsNameManager][ArmComponentsNameManager] 
-Manages information about the for a robotic "arm" as defined in the URDF file.
+manages information about the for a robotic "arm" as defined in the URDF file.
 The "robotic arm" is the kinematic chain
 which is used to reach to objects and grasp or manipulate them.
-It usually includes a gripper or hand to grasp the objects.
-This manager can be used to manage all sorts of properties which are specified
-per-joint or per-link. It is useful in a broad range of applications related
+It usually includes a gripper or hand to grasp the objects along with an "arm"
+which can be used to position the gripper.
+The names manager can be used to help manage all sorts of properties which are specified
+per-joint or per-link. It is therefore useful in a broad range of applications related
 to the robotic arm. 
 
-This "helper" class reads joint information for the robot from ROS parameters.
+This "helper" class reads joint information of the robot from ROS parameters.
 The ROS parameters can be loaded by a .yaml file with a format as documented in this template:
 
 ``rosed arm_components_name_manager JointsTemplate.yaml``
