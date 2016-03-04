@@ -23,6 +23,31 @@ Configure the architecture (boost or c++11) you want to use in your cmake file:
 Default options can be enabled by including the cmake file ``config/CMakeArchConfig.cmake.in``,
 which is installed in the share/ destination.
 
+When compiling with catkin, this cmake file will be added to the export targets.
+To use it:
+
+```cmake
+
+# add dependencies which will include the CMakeArchConfig.cmake.in
+add_dependencies(your-target ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+
+# set required definitions for architecture_binding.
+# The file architecture_binding/cmake/CMakeArchConfig.cmake.in
+# will have been included by the catkin dependencies and will have
+# defined ${ARCHITECTURE_COMPILE_DEFINITIONS}.
+if ((CMAKE_VERSION VERSION_GREATER 2.8.12) OR (CMAKE_VERSION VERSION_EQUAL 2.8.12))
+    message("Using target_compile_options with cmake version ${CMAKE_VERSION}")
+    target_compile_options(your-target PRIVATE ${ARCHITECTURE_COMPILE_DEFINITIONS}) 
+else ((CMAKE_VERSION VERSION_GREATER 2.8.12) OR (CMAKE_VERSION VERSION_EQUAL 2.8.12))
+    # This is not the best solution, but it works with catkin:
+    message("Using set_target_properties with cmake version ${CMAKE_VERSION}")
+    set_target_properties(your-target PRIVATE ${ARCHITECTURE_COMPILE_DEFINITIONS})
+    # This would be better, but when compiling with catkin (and on bloom prerelease), has error 
+    # "<command-line>:0:1: error: macro names must be identifiers":
+    # target_compile_definitions(your-target PUBLIC ${ARCHITECTURE_COMPILE_DEFINITIONS})
+    # can look into this at some point, but for now this will work.
+endif ((CMAKE_VERSION VERSION_GREATER 2.8.12) OR (CMAKE_VERSION VERSION_EQUAL 2.8.12))
+```
 
 ### Usage
 
