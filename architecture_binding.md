@@ -7,7 +7,7 @@ In particular:
 * A library if offered to use different loggers, either using std::cout or any other 
   implementation (which can be derived from the class [LogBinding][LogBinding]).
 
-### Compiling
+### Including this package in your CMake build 
 
 Configure the architecture (boost or c++11) you want to use in your cmake file:
 
@@ -30,7 +30,7 @@ in your project directory, and switch the flags to use boost or std. Call
 the file "architecture_binding.cmake.in", for example.
 
 ```cmake
-# it is required to include architecture_binding/cmake/CMakeArchConfig.cmake.in 
+# It is required to include architecture_binding/cmake/CMakeArchConfig.cmake.in 
 # before including this file. When compiling with catkin, this will already
 # be included through the CFG_EXTRAS export.
 
@@ -42,13 +42,11 @@ if (USE_BOOST_ARCH AND USE_STD_ARCH)
 endif (USE_BOOST_ARCH AND USE_STD_ARCH)
 
 if (USE_BOOST_ARCH)
-    message("Using compiler definitions ${ARCH_DEFINITIONS_BOOST}")
     add_definitions(${ARCH_DEFINITIONS_BOOST})
     set(ARCH_LOG_LIBRARY ${ARCH_LOG_LIBRARY_BOOST})
 endif (USE_BOOST_ARCH)
 
 if (USE_STD_ARCH)
-    message("Using compiler definitions ${ARCH_DEFINITIONS_STD}")
     add_definitions(${ARCH_DEFINITIONS_STD})
     set(ARCH_LOG_LIBRARY ${ARCH_LOG_LIBRARY_STD})
 endif (USE_STD_ARCH)
@@ -75,11 +73,9 @@ only for the targets which actually use architecture_binding:
 # will have been included by the catkin dependencies and will have
 # defined ${ARCH_DEFINITIONS_<impl>}.
 if ((CMAKE_VERSION VERSION_GREATER 2.8.12) OR (CMAKE_VERSION VERSION_EQUAL 2.8.12))
-    message("Using target_compile_options with cmake version ${CMAKE_VERSION}")
     target_compile_options(your-target PRIVATE ${ARCH_DEFINITIONS_<impl>}) 
 else ((CMAKE_VERSION VERSION_GREATER 2.8.12) OR (CMAKE_VERSION VERSION_EQUAL 2.8.12))
     # This is not the best solution, but it works with catkin:
-    message("Using set_target_properties with cmake version ${CMAKE_VERSION}")
     set_target_properties(your-target PRIVATE ${ARCH_DEFINITIONS_<impl>})
     # This would be better, but when compiling with catkin (and on bloom prerelease), has error 
     # "<command-line>:0:1: error: macro names must be identifiers":
