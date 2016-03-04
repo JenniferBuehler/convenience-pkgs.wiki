@@ -26,10 +26,13 @@ which is installed in the share/ destination.
 
 ### Usage
 
-To use thread and share pointer types, define the type as in this example:
+To use thread and share pointer types, define the templated types as in this example:
 
 ```cpp
-    typedef architecture_binding::unique_recursive_lock<architecture_binding::recursive_mutex>::type unique_recursive_lock;
+    // define the type
+    typedef architecture_binding::unique_lock<architecture_binding::mutex>::type unique_lock;
+
+    // declare a variable
     unique_recursive_lock my_recursive_lock;
 ```
 
