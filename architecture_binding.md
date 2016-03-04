@@ -49,6 +49,37 @@ else ((CMAKE_VERSION VERSION_GREATER 2.8.12) OR (CMAKE_VERSION VERSION_EQUAL 2.8
 endif ((CMAKE_VERSION VERSION_GREATER 2.8.12) OR (CMAKE_VERSION VERSION_EQUAL 2.8.12))
 ```
 
+If you want all your dependent catkin packages to automatically add all compile definitions
+incurred by architecture_binding, you can export it as follows. Create a file
+``cmake/exported_definitions.cmake.in``:
+
+```cmake
+message("Using imported compiler definitions:  ${ARCHITECTURE_COMPILE_DEFINITIONS}")
+add_definitions(${ARCHITECTURE_COMPILE_DEFINITIONS})
+```
+
+and add it to catkin_package ``CFG_EXTRAS``:
+
+```cmake
+set(CONFIG_CMAKE exported_definitions.cmake.in)
+catkin_package(
+  INCLUDE_DIRS ...
+  LIBRARIES ...
+  CATKIN_DEPENDS ...
+  DEPENDS ...
+  CFG_EXTRAS ${CONFIG_CMAKE}
+)
+
+```
+
+So all catkin packages which include your package via the catkin dependencies will
+automatically include ``cmake/exported_definitions.cmake.in`` (Note: The 
+variable ${ARCHITECTURE_COMPILE_DEFINITIONS} is already propagated on to all dependend
+packages, so you can also skip this exported cmake.in file. However in this case
+all dependent packages have to know about the incurred architecture_binding dependencies, which
+may be less convenient.
+
+
 ### Usage
 
 To use thread and share pointer types, define the templated types as in this example:
