@@ -1,0 +1,71 @@
+The [architecture_binding][architecture_binding] package
+offers header files and libraries which help to easily
+switch between specific implementations.
+In particular:
+
+* Header files are offered to switch between C++11 or Boost threads and shared pointers
+* A library if offered to use different loggers, either using std::cout or any other 
+  implementation (which can be derived from the class [LogBinding][LogBinding]).
+
+### Compiling
+
+Configure the architecture (boost or c++11) you want to use in your cmake file.
+
+When including the headers, to use **Boost**, define
+``-DUSE_BOOST`` as compile flag for your target and if you want
+to use the logger, additionally link the library
+``architecture_binding_log_boost``.
+
+To use **c++11** instead, use compile flag ``-std=c++11``
+and link the library ``architecture_binding_log_c++11``
+for the logger.
+
+Default options can be enabled by including the cmake file ``config/CMakeArchConfig.cmake.in``,
+which is installed in the share/ destination.
+
+
+### Usage
+
+To use thread and share pointer types, define the type as in this example:
+
+```cpp
+    typedef architecture_binding::unique_recursive_lock<architecture_binding::recursive_mutex>::type unique_recursive_lock;
+    unique_recursive_lock my_recursive_lock;
+```
+
+For a list of all types, please refer to [SharedPtr.h][SharedPtr.h] and [Thread.h][Thread.h]. Not all types from
+boost and std c++11 have been added there yet. The types will be extended in near future. If you have a particular request,
+please post it as an issue on this git repository.
+
+To use the Logger, please also refer to the class [LogBinding][LogBinding]. To use the default
+std::cout implementation:
+
+```cpp
+int main(int argc, char** argv)
+{
+    // initialize the logger using std::cout as implementation
+    PRINT_INIT_STD();
+
+    // Default message printing, with file and line number appended. 
+    PRINTMSG("Print your message");
+    
+    // This will prepend 'WARNING: ' to your message.
+    PRINTMSG("Print your message");
+
+    // This will prepend 'ERROR: ' to your message.
+    PRINTERROR("Print your error");
+
+    // This message will be prepended with 'DEBUG: '.
+    // No debug levels are checked in the default implementation.
+    PRINTDEBUG("Print a debug message");
+    
+    
+}
+```
+
+File names and line numbers are appended to the message in the default implementation.
+
+[LogBinding]: https://github.com/JenniferBuehler/convenience-pkgs/blob/master/architecture_binding/include/architecture_binding/LogBinding.h
+[architecture_binding]: https://github.com/JenniferBuehler/convenience-pkgs/tree/master/architecture_binding
+[SharedPtr.h]: https://github.com/JenniferBuehler/convenience-pkgs/blob/master/architecture_binding/include/architecture_binding/SharedPtr.h
+[Thread.h]: https://github.com/JenniferBuehler/convenience-pkgs/blob/master/architecture_binding/include/architecture_binding/Thread.h
