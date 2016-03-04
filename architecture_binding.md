@@ -20,65 +20,73 @@ Configure the architecture (boost or c++11) you want to use in your cmake file:
     and link the library ``architecture_binding_log_c++11``
     for the logger.
 
-Default options can be enabled by including the cmake file ``config/CMakeArchConfig.cmake.in``,
-which is installed in the share/ destination.
+The cmake file ``config/CMakeArchConfig.cmake.in`` provides variables for
+compile definitions and libraries to include depending on the choice of
+implementation. This cmake file is automatically included when compiling
+with catkin. It is also installed in the lib/architecture_binding destination.
 
-When compiling with catkin, this cmake file will be added to the export targets.
-To use it:
+To choose an implementation, create the following cmake file in a directory "cmake"
+in your project directory, and switch the flags to use boost or std. Call
+the file "architecture_binding.cmake.in", for example.
 
 ```cmake
+# it is required to include architecture_binding/cmake/CMakeArchConfig.cmake.in 
+# before including this file. When compiling with catkin, this will already
+# be included through the CFG_EXTRAS export.
 
-# add dependencies which will include the CMakeArchConfig.cmake.in
-add_dependencies(your-target ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+set(USE_BOOST_ARCH false)
+set(USE_STD_ARCH true)
 
+if (USE_BOOST_ARCH AND USE_STD_ARCH)
+    message(FATAL_ERROR "Can't use Boost and std implementations at the same time")
+endif (USE_BOOST_ARCH AND USE_STD_ARCH)
+
+if (USE_BOOST_ARCH)
+    message("Using compiler definitions ${ARCH_DEFINITIONS_BOOST}")
+    add_definitions(${ARCH_DEFINITIONS_BOOST})
+    set(ARCH_LOG_LIBRARY ${ARCH_LOG_LIBRARY_BOOST})
+endif (USE_BOOST_ARCH)
+
+if (USE_STD_ARCH)
+    message("Using compiler definitions ${ARCH_DEFINITIONS_STD}")
+    add_definitions(${ARCH_DEFINITIONS_STD})
+    set(ARCH_LOG_LIBRARY ${ARCH_LOG_LIBRARY_STD})
+endif (USE_STD_ARCH)
+```
+
+include this cmake file from your CMakeLists:
+
+```cmake
+include(cmake/architecture_binding.cmake.in)
+```
+
+When compiling with catkin, you will not really need the ``${ARCH_LOG_LIBRARY*}`` variable,
+because both libraries are included by default.
+
+You may want to add this cmake file also as CFG_EXTRAS in catkin_package(), so that depending
+packages include it as well.
+
+*Alternative:* You could also be more elaborate and add the compiler directives
+only for the targets which actually use architecture_binding:
+
+```cmake
 # set required definitions for architecture_binding.
 # The file architecture_binding/cmake/CMakeArchConfig.cmake.in
 # will have been included by the catkin dependencies and will have
-# defined ${ARCHITECTURE_COMPILE_DEFINITIONS}.
+# defined ${ARCH_DEFINITIONS_<impl>}.
 if ((CMAKE_VERSION VERSION_GREATER 2.8.12) OR (CMAKE_VERSION VERSION_EQUAL 2.8.12))
     message("Using target_compile_options with cmake version ${CMAKE_VERSION}")
-    target_compile_options(your-target PRIVATE ${ARCHITECTURE_COMPILE_DEFINITIONS}) 
+    target_compile_options(your-target PRIVATE ${ARCH_DEFINITIONS_<impl>}) 
 else ((CMAKE_VERSION VERSION_GREATER 2.8.12) OR (CMAKE_VERSION VERSION_EQUAL 2.8.12))
     # This is not the best solution, but it works with catkin:
     message("Using set_target_properties with cmake version ${CMAKE_VERSION}")
-    set_target_properties(your-target PRIVATE ${ARCHITECTURE_COMPILE_DEFINITIONS})
+    set_target_properties(your-target PRIVATE ${ARCH_DEFINITIONS_<impl>})
     # This would be better, but when compiling with catkin (and on bloom prerelease), has error 
     # "<command-line>:0:1: error: macro names must be identifiers":
-    # target_compile_definitions(your-target PUBLIC ${ARCHITECTURE_COMPILE_DEFINITIONS})
+    # target_compile_definitions(your-target PUBLIC ${ARCH_DEFINITIONS_<impl>})
     # can look into this at some point, but for now this will work.
 endif ((CMAKE_VERSION VERSION_GREATER 2.8.12) OR (CMAKE_VERSION VERSION_EQUAL 2.8.12))
 ```
-
-If you want all your dependent catkin packages to automatically add all compile definitions
-incurred by architecture_binding, you can export it as follows. Create a file
-``cmake/exported_definitions.cmake.in``:
-
-```cmake
-message("Using imported compiler definitions:  ${ARCHITECTURE_COMPILE_DEFINITIONS}")
-add_definitions(${ARCHITECTURE_COMPILE_DEFINITIONS})
-```
-
-and add it to catkin_package ``CFG_EXTRAS``:
-
-```cmake
-set(CONFIG_CMAKE exported_definitions.cmake.in)
-catkin_package(
-  INCLUDE_DIRS ...
-  LIBRARIES ...
-  CATKIN_DEPENDS ...
-  DEPENDS ...
-  CFG_EXTRAS ${CONFIG_CMAKE}
-)
-
-```
-
-So all catkin packages which include your package via the catkin dependencies will
-automatically include ``cmake/exported_definitions.cmake.in`` (Note: The 
-variable ${ARCHITECTURE_COMPILE_DEFINITIONS} is already propagated on to all dependend
-packages, so you can also skip this exported cmake.in file. However in this case
-all dependent packages have to know about the incurred architecture_binding dependencies, which
-may be less convenient.
-
 
 ### Usage
 
