@@ -16,6 +16,11 @@ To convert a URDF file:
 
 ``roslaunch urdf2inventor urdf2inventor.launch urdf_file:=<your-file> output_dir:=<your-output-directory>``
 
-You can then view the converted inventor files with any viewer, e.g. [inventor_viewer](https://github.com/JenniferBuehler/inventor_viewer):
+You can then view the converted inventor files:
+
+``rosrun urdf2inventor urdf_viewer <your-iv-file> --iv``
+
+
+Or, you can viw the inventor files with any viewer, e.g. [inventor_viewer](https://github.com/JenniferBuehler/inventor_viewer):
 
 ``rosrun inventor_viewer inventor_view <file-to-view>``
