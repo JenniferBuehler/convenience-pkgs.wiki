@@ -32,23 +32,28 @@ Or use your favourite editor instead of vim. Put the following contents into thi
 set(USE_BOOST_ARCH false)
 
 if (USE_BOOST_ARCH)
-    add_definitions(${ARCH_DEFINITIONS_BOOST})
+    set(ARCH_DEFINITIONS ${ARCH_DEFINITIONS_BOOST})
     set(ARCH_LOG_LIBRARY ${ARCH_LOG_LIBRARY_BOOST})
 else (USE_BOOST_ARCH)
-    add_definitions(${ARCH_DEFINITIONS_STD})
+    set(ARCH_DEFINITIONS ${ARCH_DEFINITIONS_STD})
     set(ARCH_LOG_LIBRARY ${ARCH_LOG_LIBRARY_STD})
 endif (USE_BOOST_ARCH)
 ```
 
-Then, include this cmake file from your CMakeLists.txt:
+Then, include this cmake file from your CMakeLists.txt and add the target directives:
 
 ```cmake
 # !! When not using catkin, include the CMakeArchConfig.cmake.in first:
 # include(<...>/architecture_binding/cmake/CMakeArchConfig.cmake.in)
 include(cmake/architecture_binding.cmake.in)
+
+add_definitions(${ARCH_DEFINITIONS})
+
+# If you are using the loggers, use this to link the loggers:
+target_link_libraries(<your-target> ${ARCH_LOG_LIBRARY})
 ```
 
-If you are using the loggers, use ``target_link_libraries <your-target> ${ARCH_LOG_LIBRARY})`` to link the logger.
+
 
 Tipp: You may want to add your architecture_binding.cmake.in file also as CFG_EXTRAS in your catkin_package(), so that depending packages include it as well.
 
