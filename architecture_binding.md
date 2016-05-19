@@ -28,7 +28,7 @@ Or use your favourite editor instead of vim. Put the following contents into thi
 # **before** including this file. When compiling with catkin, this will already
 # be included through the CFG_EXTRAS export.
 
-# set to true to use boost. If false, std++11 libs will be used instead.
+# set to true to use boost. If false, c++11 libs will be used instead.
 set(USE_BOOST_ARCH false)
 
 if (USE_BOOST_ARCH)
@@ -58,8 +58,8 @@ only for the targets which actually use architecture_binding:
 ```cmake
 # set required definitions for architecture_binding.
 # The file architecture_binding/cmake/CMakeArchConfig.cmake.in
-# will have been included by the catkin dependencies and will have
-# defined ${ARCH_DEFINITIONS_<impl>}.
+# will have been included first (this is automatically done by catkin) in order
+# to define the variable ${ARCH_DEFINITIONS_<impl>}, where <impl> is either "boost" or "c++11".
 if ((CMAKE_VERSION VERSION_GREATER 2.8.12) OR (CMAKE_VERSION VERSION_EQUAL 2.8.12))
     target_compile_options(your-target PRIVATE ${ARCH_DEFINITIONS_<impl>}) 
 else ((CMAKE_VERSION VERSION_GREATER 2.8.12) OR (CMAKE_VERSION VERSION_EQUAL 2.8.12))
