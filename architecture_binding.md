@@ -25,9 +25,14 @@ compile definitions and libraries to include depending on the choice of
 implementation. This cmake file is automatically included when compiling
 with catkin. It is also installed in the lib/architecture_binding destination.
 
-To choose an implementation, create the following cmake file in a directory "cmake"
-in your project directory, and switch the flags to use boost or std. Call
-the file "architecture_binding.cmake.in", for example.
+To choose an implementation, create a cmake file in a directory "cmake":
+
+```
+cd <your-package-dir>
+mkdir cmake
+vim cmake/architecture_binding.cmake.in
+```
+(or use your favourite editor), and put the following contents into the file:
 
 ```cmake
 # It is required to include architecture_binding/cmake/CMakeArchConfig.cmake.in 
@@ -47,17 +52,15 @@ endif (USE_BOOST_ARCH)
 
 ```
 
-include this cmake file from your CMakeLists:
+include this cmake file from your CMakeLists.txt:
 
 ```cmake
 include(cmake/architecture_binding.cmake.in)
 ```
 
-When compiling with catkin, you will not really need the ``ARCH_LOG_LIBRARY`` variable,
-because both libraries are included by default.
+If you are using the loggers, use ``target_link_libraries <your-target> ${ARCH_LOG_LIBRARY})`` to link the logger.
 
-You may want to add this cmake file also as CFG_EXTRAS in catkin_package(), so that depending
-packages include it as well.
+Tipp: You may want to add your architecture_binding.cmake.in file also as CFG_EXTRAS in your catkin_package(), so that depending packages include it as well.
 
 *Alternative:* You could also be more elaborate and add the compiler directives
 only for the targets which actually use architecture_binding:
