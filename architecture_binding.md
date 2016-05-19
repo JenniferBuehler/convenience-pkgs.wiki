@@ -11,7 +11,7 @@ In particular:
 
 You can configure the architecture (boost or c++11) you want to use in your cmake file.
 
-There is a helper cmake file to make your life easier. The file ``architecture_binding/cmake/CMakeArchConfig.cmake.in`` provides variables for compile definitions and libraries to include depending on the choice of implementation. This cmake file is automatically included when compiling
+There is a helper cmake file to make your life easier: the file ``architecture_binding/cmake/CMakeArchConfig.cmake.in`` provides variables for compile definitions and libraries to include depending on the choice of implementation. This cmake file is automatically included when compiling
 with catkin. It is also installed in the lib/architecture_binding/ destination.
 
 To choose an implementation, create a cmake file in a directory "cmake" of your package:
