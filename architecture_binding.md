@@ -53,9 +53,7 @@ add_definitions(${ARCH_DEFINITIONS})
 target_link_libraries(<your-target> ${ARCH_LOG_LIBRARY})
 ```
 
-
-
-Tipp: You may want to add your architecture_binding.cmake.in file also as CFG_EXTRAS in your catkin_package(), so that depending packages include it as well.
+Tipp: If you are using catkin and want to automatically add the compile definitions to all depending packages, you can move the ``add_definitions`` directive to your``cmake/architecture_binding.cmake.in`` and add this cmake file as CFG_EXTRAS in your catkin_package(), so that depending packages include it as well.
 
 *Alternative:* You could also be more elaborate and add the compiler directives
 only for the targets which actually use architecture_binding:
