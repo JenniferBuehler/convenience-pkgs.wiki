@@ -9,34 +9,23 @@ In particular:
 
 ### Including this package in your CMake build 
 
-Configure the architecture (boost or c++11) you want to use in your cmake file:
+You can configure the architecture (boost or c++11) you want to use in your cmake file.
 
-* When including the headers, to use **Boost**, define
-    ``-DUSE_BOOST`` as compile flag for your target and if you want
-    to use the logger, additionally link the library
-    ``architecture_binding_log_boost``.
+There is a helper cmake file to make your life easier. The file ``architecture_binding/cmake/CMakeArchConfig.cmake.in`` provides variables for compile definitions and libraries to include depending on the choice of implementation. This cmake file is automatically included when compiling
+with catkin. It is also installed in the lib/architecture_binding/ destination.
 
-* To use **c++11** instead, use compile flag ``-std=c++11``
-    and link the library ``architecture_binding_log_c++11``
-    for the logger.
-
-The cmake file ``config/CMakeArchConfig.cmake.in`` provides variables for
-compile definitions and libraries to include depending on the choice of
-implementation. This cmake file is automatically included when compiling
-with catkin. It is also installed in the lib/architecture_binding destination.
-
-To choose an implementation, create a cmake file in a directory "cmake":
+To choose an implementation, create a cmake file in a directory "cmake" of your package:
 
 ```
 cd <your-package-dir>
 mkdir cmake
 vim cmake/architecture_binding.cmake.in
 ```
-(or use your favourite editor), and put the following contents into the file:
+Or use your favourite editor instead of vim. Put the following contents into this file:
 
 ```cmake
 # It is required to include architecture_binding/cmake/CMakeArchConfig.cmake.in 
-# before including this file. When compiling with catkin, this will already
+# **before** including this file. When compiling with catkin, this will already
 # be included through the CFG_EXTRAS export.
 
 # set to true to use boost. If false, std++11 libs will be used instead.
@@ -49,12 +38,13 @@ else (USE_BOOST_ARCH)
     add_definitions(${ARCH_DEFINITIONS_STD})
     set(ARCH_LOG_LIBRARY ${ARCH_LOG_LIBRARY_STD})
 endif (USE_BOOST_ARCH)
-
 ```
 
-include this cmake file from your CMakeLists.txt:
+Then, include this cmake file from your CMakeLists.txt:
 
 ```cmake
+# !! When not using catkin, include the CMakeArchConfig.cmake.in first:
+# include(<...>/architecture_binding/cmake/CMakeArchConfig.cmake.in)
 include(cmake/architecture_binding.cmake.in)
 ```
 
