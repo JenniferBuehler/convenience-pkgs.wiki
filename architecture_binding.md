@@ -34,22 +34,17 @@ the file "architecture_binding.cmake.in", for example.
 # before including this file. When compiling with catkin, this will already
 # be included through the CFG_EXTRAS export.
 
+# set to true to use boost. If false, std++11 libs will be used instead.
 set(USE_BOOST_ARCH false)
-set(USE_STD_ARCH true)
-
-if (USE_BOOST_ARCH AND USE_STD_ARCH)
-    message(FATAL_ERROR "Can't use Boost and std implementations at the same time")
-endif (USE_BOOST_ARCH AND USE_STD_ARCH)
 
 if (USE_BOOST_ARCH)
     add_definitions(${ARCH_DEFINITIONS_BOOST})
     set(ARCH_LOG_LIBRARY ${ARCH_LOG_LIBRARY_BOOST})
-endif (USE_BOOST_ARCH)
-
-if (USE_STD_ARCH)
+else (USE_BOOST_ARCH)
     add_definitions(${ARCH_DEFINITIONS_STD})
     set(ARCH_LOG_LIBRARY ${ARCH_LOG_LIBRARY_STD})
-endif (USE_STD_ARCH)
+endif (USE_BOOST_ARCH)
+
 ```
 
 include this cmake file from your CMakeLists:
@@ -58,7 +53,7 @@ include this cmake file from your CMakeLists:
 include(cmake/architecture_binding.cmake.in)
 ```
 
-When compiling with catkin, you will not really need the ``${ARCH_LOG_LIBRARY*}`` variable,
+When compiling with catkin, you will not really need the ``ARCH_LOG_LIBRARY`` variable,
 because both libraries are included by default.
 
 You may want to add this cmake file also as CFG_EXTRAS in catkin_package(), so that depending
