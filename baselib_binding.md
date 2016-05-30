@@ -30,7 +30,7 @@ target_link_libraries(<your-target> ${baselib_binding_LIBRARIES})
 
 You will need to make sure that cmake looks for configuration files
 in ``<install-prefix>/lib/baselib_binding/``
-(it will need to use ``<install-prefix>/lib/baselib_binding/baselib_bindingConfig.cmake``)
+(it will need to use ``<install-prefix>/lib/baselib_binding/baselib_bindingConfig.cmake``).
 This should have been installed by baselib_binding, but if you used a custom installation
 ``<install-prefix>``, you will have to pass it with CMAKE_PREFIX_PATH.
 
